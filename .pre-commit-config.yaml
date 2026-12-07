@@ -60,10 +60,10 @@ repos:
         additional_dependencies:
           - mdformat-gfm
   - repo: https://github.com/teemtee/tmt
-    rev: 1.72.0
+    rev: 1.81.0
     hooks:
       - id: tmt-lint
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 0.37.1
+    rev: 0.40.0
     hooks:
       - id: check-github-actions
