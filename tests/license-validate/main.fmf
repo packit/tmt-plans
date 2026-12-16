@@ -7,6 +7,7 @@
   require:
     - koji
     - git
+    - python3-copr
   test: python3 ./prepare.py
 
 /run-license-validate:
