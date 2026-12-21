@@ -129,7 +129,7 @@ class TestEnv(abc.ABC):
 
     @property
     @abc.abstractmethod
-    def git_dir(self) -> Path:
+    def git_dir(self) -> Path | None:
         """
         Package's git workdir.
 
@@ -152,6 +152,22 @@ class TestEnv(abc.ABC):
         """
         if spec_file_env := os.environ.get("SPEC_FILE"):
             return Path(spec_file_env)
+        spec_file = self.get_spec_file()
+        logger.info("Spec file: %s", spec_file)
+        self.save_env("SPEC_FILE", spec_file)
+        return spec_file
+
+    def get_spec_file(self) -> Path:
+        """
+        Get the spec file.
+
+        By default we will try to get it from the dist-git/git-dir location, but
+        some environments might have it defined somewhere else.
+        """
+        if self.git_dir is None:
+            # TODO: Should we allow this to be None or extract from srpm?
+            logger.error("No dist-git environment to extract the spec file from.")
+            raise SystemExit(1)
 
         discovered_spec_files = list(self.git_dir.glob("*.spec"))
         if len(discovered_spec_files) > 1:
@@ -159,10 +175,8 @@ class TestEnv(abc.ABC):
         if not discovered_spec_files:
             logger.error("No spec file found?")
             raise SystemExit(1)
-        spec_file = discovered_spec_files[0]
-        logger.info("Spec file: %s", spec_file)
-        self.save_env("SPEC_FILE", spec_file)
-        return spec_file
+        logger.info("Found spec file in dist-git")
+        return discovered_spec_files[0]
 
     @property
     def srpm_name(self) -> str:
@@ -217,6 +231,10 @@ class TestEnv(abc.ABC):
         """
         The fedora-ci config file.
         """
+        if not self.git_dir:
+            logger.info("No git repo to get the confi file from.")
+            return None
+
         for ci_file_name in CI_CONFIG_FILES:
             if (ci_file := self.git_dir / ci_file_name).exists():
                 logger.info("Found config file %s", ci_file_name)
@@ -316,9 +334,8 @@ class CachedEnv(TestEnv):
         return True
 
     @property
-    def git_dir(self) -> Path:
-        # TODO: This should have a better path name
-        return self.workdir / "dist-git"
+    def git_dir(self) -> None:
+        return None
 
     def get_rpms(self) -> None:
         # Nothing to do the rpms should already be there
