@@ -1,5 +1,5 @@
 """
-Test environment from a copr build.
+Test environment from a plain copr build.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ TYPE_CHECKING = False
 if TYPE_CHECKING:
     import copr.v3
 
-logger = logging.getLogger("tmt_plans.utils.test_env.koji")
+logger = logging.getLogger("tmt_plans.utils.test_env.copr")
 
 
 class CoprTestEnv(TestEnv):
@@ -35,16 +35,12 @@ class CoprTestEnv(TestEnv):
     # TODO(python3.12): Add typing.override
     @classmethod
     def is_valid_env(cls) -> bool:  # noqa: D102
-        return bool(
-            os.environ.get("PACKIT_COPR_BUILD_ID") or os.environ.get("COPR_BUILD_ID"),
-        )
+        return bool(os.environ.get("COPR_BUILD_ID"))
 
     def __init__(self) -> None:
         from copr.v3 import Client
 
-        self.build_id = int(
-            os.environ.get("PACKIT_COPR_BUILD_ID") or os.environ["COPR_BUILD_ID"],
-        )
+        self.build_id = int(os.environ["COPR_BUILD_ID"])
         self.chroot = os.environ.get(
             "PACKIT_COPR_CHROOT",
             "fedora-rawhide-x86_64",
