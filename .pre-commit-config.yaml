@@ -28,12 +28,12 @@ repos:
       - id: mixed-line-ending
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: "v2.4.1"
+    rev: "v2.5.0"
     hooks:
       - id: mypy
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.8
     hooks:
       - id: ruff-format
       - id: ruff-check
@@ -60,10 +60,10 @@ repos:
         additional_dependencies:
           - mdformat-gfm
   - repo: https://github.com/teemtee/tmt
-    rev: 1.72.0
+    rev: 1.82.0
     hooks:
       - id: tmt-lint
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 0.37.1
+    rev: 0.40.0
     hooks:
       - id: check-github-actions
