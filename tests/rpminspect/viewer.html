@@ -267,10 +267,9 @@
 
         summary.push(
           html`<a
-            class="summary-result result-${inspection.result} ${selectedInspection ==
-            inspection.name
-              ? "selected"
-              : ""}"
+            class="summary-result result-${inspection.result} ${
+              selectedInspection == inspection.name ? "selected" : ""
+            }"
             @click=${onInspectionClicked}
             href="#"
             >${inspection.name}</a
