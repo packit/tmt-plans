@@ -256,7 +256,7 @@ class TestEnv(abc.ABC):
         The fedora-ci config file.
         """
         if not self.git_dir:
-            logger.info("No git repo to get the confi file from.")
+            logger.info("No git repo to get the config file from.")
             return None
 
         for ci_file_name in CI_CONFIG_FILES:
